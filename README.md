@@ -44,7 +44,7 @@ php artisan key:generate
 # 3. SQLiteデータベースファイルの作成
 touch database/database.sqlite
 
-# 4. マイグレーション + シーディング(ダミーのお知らせ5件、テストユーザーを作成)
+# 4. マイグレーション + シーディング(ダミーのお知らせ5件と、.env の ADMIN_EMAIL / ADMIN_PASSWORD で管理アカウントを作成)
 php artisan migrate --seed
 
 # 5. フロントエンドのビルド
@@ -59,10 +59,8 @@ php artisan serve
 `http://127.0.0.1:8000` にアクセスすると、Basic認証のダイアログが表示されます。
 `.env` の `BASIC_AUTH_USER` / `BASIC_AUTH_PASS` に設定した値を入力してください(デフォルトは `admin` / `password`)。
 
-管理画面へのログインには、シーダーで作成されるテストユーザーを利用できます。
-
-- メールアドレス:`test@example.com`
-- パスワード:`password`
+管理画面へのログインには、`.env` の `ADMIN_EMAIL` / `ADMIN_PASSWORD` に設定した値を使います。
+シーディングの前に設定してください(未設定の場合、管理アカウントは作成されません)。
 
 ログイン後、右上のナビゲーションから「お知らせ管理」を選択するとCRUD画面に、「Dashboard」を選択するとQRコード付きのダッシュボードに移動できます。
 
